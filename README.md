@@ -7,7 +7,7 @@ By DeFlight, LLC.
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-0070BA?logo=paypal&logoColor=white)](https://paypal.me/deflight) [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DeFlight)
 
 > [!IMPORTANT]
-> **Made for every Gen5W car. Tested on the Hyundai Ioniq 6 and Kia Sportage Hybrid (US); other cars are unconfirmed, so please report how it goes.** See [Compatibility](#compatibility).
+> **Made for every Gen5W car. Tested on the Hyundai Ioniq 6, Hyundai Sonata and Kia Sportage Hybrid (US); other cars are unconfirmed, so please report how it goes.** See [Compatibility](#compatibility).
 
 ## Contents
 
@@ -66,6 +66,7 @@ The split screen comes back at the next screen change, even if HMG-API shows **R
 |---|---|
 | 2025 Hyundai Ioniq 6 Limited (US) | CEEV.USA.0000.V015.012.260507 |
 | 2023 Kia Sportage Hybrid (US) | NQ5HEV.USA.0000.V015.012.260507 |
+| 2022 Hyundai Sonata Limited (US) | DN8_22.USA.S5W_M.V016.010.260903 |
 
 The Sportage's split-screen build is shared with these Kia US 260507 cars: Sportage (incl. Hybrid and Plug-in Hybrid), Niro Hybrid and Plug-in Hybrid, Forte, Soul, Seltos, Telluride and Carnival.
 
