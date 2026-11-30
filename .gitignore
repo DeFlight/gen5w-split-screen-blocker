@@ -6,3 +6,4 @@ out/
 *.jks
 *.keystore
 *.pem
+!gen5w-split-screen-blocker/nemesis/porter/fp/*.zip
