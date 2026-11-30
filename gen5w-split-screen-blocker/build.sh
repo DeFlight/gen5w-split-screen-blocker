@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds Split Screen Blocker into out/: the hooks (hooks.jar), the signed mod zip and the USB zips.
+# Builds Split Screen Blocker into out/: the HMG-API version (the hooks, the signed mod zip and its USB
+# zips) and the NEMESIS-only version (its package and USB zip, from nemesis/).
 #
 # Needs a JDK (javac --release 8), and these environment variables:
 #   ANDROID_JAR    android.jar for API 19 (Android 4.4)
@@ -35,4 +36,13 @@ if [ -n "${MKNEMESISMOD:-}" ]; then
     mv $B/nemesis/*-nemesis.zip out/$ID-v$V-nemesis-usb.zip
     mv $B/nemesis/*-nemesis-package.zip out/$ID-v$V-nemesis-package.zip
 fi
+# NEMESIS-only: a LivePatch package (nemesis/porter, made by nemesis/patch.py), no HMG-API
+N=$B/nemesis-only/pkg && mkdir -p $N/files $B/nemesis-only/usb/packages
+cp -r nemesis/porter $N/files/porter
+sed "s/@VERSION@/$V/g" nemesis/NEMESIS.data.in > $N/NEMESIS.data
+(cd $N && find . -exec touch -d '2026-01-01 00:00:00' {} + && find . -type f | sed 's#^\./##' | LC_ALL=C sort | zip -X -q ../../../$ID-v$V-nemesis-only-package.zip -@)
+cp out/$ID-v$V-nemesis-only-package.zip $B/nemesis-only/usb/packages/deflight.split-screen-blocker.zip
+printf '[nemesis]\nversion=1.0\ntype=install\npath=packages/deflight.split-screen-blocker.zip\n' > $B/nemesis-only/usb/NEMESIS.data
+(cd $B/nemesis-only/usb && find . -exec touch -d '2026-01-01 00:00:00' {} + && zip -X -q -r ../../../$ID-v$V-nemesis-only-usb.zip NEMESIS.data packages)
+
 (cd out && sha256sum $ID-v$V*.zip > SHA256SUMS && cat SHA256SUMS)

@@ -27,7 +27,7 @@ body:
   - type: input
     id: versions
     attributes:
-      label: HMG-API and Gen5W Split Screen Blocker versions
+      label: HMG-API or NEMESIS version, and Gen5W Split Screen Blocker version
       placeholder: HMG-API 1.1.0, Gen5W Split Screen Blocker 1.0.0
     validations:
       required: true
@@ -35,7 +35,7 @@ body:
     id: route
     attributes:
       label: Installed with
-      options: [HMG-API app, NEMESIS]
+      options: [With HMG-API, NEMESIS only]
     validations:
       required: true
   - type: textarea
@@ -52,7 +52,7 @@ body:
     id: log
     attributes:
       label: Split Screen Blocker log
-      description: In the HMG-API app, open Gen5W Split Screen Blocker and screenshot its log right after it happens. Attach the screenshot here.
+      description: "With HMG-API: in the HMG-API app, open Gen5W Split Screen Blocker and screenshot its log right after it happens. NEMESIS only: livepatch-deflight.split-screen-blocker.log from NEMESIS Manager, Logs, Copy to USB. Attach it here."
     validations:
       required: true
   - type: textarea
