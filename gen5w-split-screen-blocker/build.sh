@@ -39,6 +39,7 @@ fi
 # NEMESIS-only: a LivePatch package (nemesis/porter, made by nemesis/patch.py), no HMG-API
 N=$B/nemesis-only/pkg && mkdir -p $N/files $B/nemesis-only/usb/packages
 cp -r nemesis/porter $N/files/porter
+cp nemesis/icon.png $N/icon.png   # favicon: the Store, My Packages and Package Manager
 sed "s/@VERSION@/$V/g" nemesis/NEMESIS.data.in > $N/NEMESIS.data
 (cd $N && find . -exec touch -d '2026-01-01 00:00:00' {} + && find . -type f | sed 's#^\./##' | LC_ALL=C sort | zip -X -q ../../../$ID-v$V-nemesis-only-package.zip -@)
 cp out/$ID-v$V-nemesis-only-package.zip $B/nemesis-only/usb/packages/deflight.split-screen-blocker.zip

@@ -3,6 +3,7 @@ version=1.3
 id=deflight.split-screen-blocker
 name=Gen5W Split Screen Blocker
 type=application
+favicon=icon.png
 package-version=@VERSION@
 short-desc="Removes the split screen, its slide-out tab and its pop-ups."
 detailed-desc="Gen5W Split Screen Blocker @VERSION@ (DeFlight, LLC), without HMG-API: removes the right-hand split screen, its slide-out tab and its pop-ups, including over CarPlay and Android Auto. To turn it off, uninstall it and restart."
