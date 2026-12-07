@@ -48,4 +48,5 @@ cp out/$ID-v$V-nemesis-only-package.zip $B/nemesis-only/usb/packages/deflight.sp
 printf '[nemesis]\nversion=1.0\ntype=install\npath=packages/deflight.split-screen-blocker.zip\n' > $B/nemesis-only/usb/NEMESIS.data
 (cd $B/nemesis-only/usb && find . -exec touch -d '2026-01-01 00:00:00' {} + && zip -X -q -r ../../../$ID-v$V-nemesis-only-usb.zip NEMESIS.data packages)
 
-(cd out && sha256sum $ID-v$V*.zip > SHA256SUMS && cat SHA256SUMS)
+# the release: not the HMG-API version's NEMESIS zips (those are for the NEMESIS Store)
+(cd out && sha256sum $(ls $ID-v$V*.zip | grep -v -- -hmgapi-nemesis-) > SHA256SUMS && cat SHA256SUMS)
