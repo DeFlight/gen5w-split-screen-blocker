@@ -7,7 +7,7 @@ tools/porter.sh; no stock code goes into this repository):
   porter.sh deodex RightScreenHome.odex u/ref/stock/RightScreenHome_smali <framework dir>
   cp -r u/ref/stock u/ref/patched
   python3 patch.py u/ref/patched/RightScreenHome_smali
-  porter.sh pack --fp u porter <dir with RightScreenHome.apk> RightScreenHome
+  porter.sh pack --fp u porter <dir with RightScreenHome.apk> RightScreenHome   (NEMESIS 1.17.3+ porter)
 
 NEMESIS ports these changes onto each car's own build when it installs the package.
 All of them are in the split-screen app's base class (the one SplitScreenHome is built on):
